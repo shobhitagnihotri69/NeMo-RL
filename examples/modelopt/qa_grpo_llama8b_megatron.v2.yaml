@@ -53,7 +53,8 @@ grpo:
 loss_fn:
   # KL regularization
   reference_policy_kl_penalty: 0.0001
-  reference_policy_kl_type: "k2"
+  # k1 or k3, not k2: the loss also differentiates the sampled-token probability, which biases the k2 gradient (#5890).
+  reference_policy_kl_type: "k3"
   kl_input_clamp_value: 20.0
   kl_output_clamp_value: 10.0
 
